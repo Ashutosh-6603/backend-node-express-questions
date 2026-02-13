@@ -4,11 +4,11 @@
 
 - Event-driven architecture
 
-        - Single thread + event loop: JS runs on a single thread. I/O (fs, net, DNS, etc.) is offloaded to libuv (thread pool / OS), and results are queued back. The event loop pulls callbacks off queues and executes them.
+  - Single thread + event loop: JS runs on a single thread. I/O (fs, net, DNS, etc.) is offloaded to libuv (thread pool / OS), and results are queued back. The event loop pulls callbacks off queues and executes them.
 
-        - Queues/phases (simplified): timers → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close callbacks. Microtasks (Promises, process.nextTick) run between ticks and after each callback.
+  - Queues/phases (simplified): timers → pending callbacks → idle/prepare → poll (I/O) → check (setImmediate) → close callbacks. Microtasks (Promises, process.nextTick) run between ticks and after each callback.
 
-        - Why it scales: since I/O is async, you don’t block the thread waiting on disk/network.
+  - Why it scales: since I/O is async, you don’t block the thread waiting on disk/network.
 
 # What are streams in Node.js?
 
@@ -24,19 +24,19 @@
 
 - process.nextTick() vs setImmediate()
 
-        - process.nextTick: microtask; runs before the event loop continues, i.e., before I/O and timers. Overuse can starve the loop.
+  - process.nextTick: microtask; runs before the event loop continues, i.e., before I/O and timers. Overuse can starve the loop.
 
-        - setImmediate: macrotask scheduled for the check phase; runs after the poll phase (I/O callbacks).
+  - setImmediate: macrotask scheduled for the check phase; runs after the poll phase (I/O callbacks).
 
-        - Rule of thumb: use nextTick for tiny, immediate follow-ups (e.g., erroring on constructor); setImmediate to allow I/O to proceed and avoid starvation.
+  - Rule of thumb: use nextTick for tiny, immediate follow-ups (e.g., erroring on constructor); setImmediate to allow I/O to proceed and avoid starvation.
 
 # How to handle uncaught exceptions and unhandled promise rejections in Node?
 
 - In Node.js, there are two common types of runtime errors you need to handle carefully in production-level applications:
 
-        - Uncaught Exceptions → Errors that are not caught by try...catch in synchronous code.
+  - Uncaught Exceptions → Errors that are not caught by try...catch in synchronous code.
 
-        - Unhandled Promise Rejections → Errors that occur in Promises but aren't handled using .catch() or try...catch in async/await.
+  - Unhandled Promise Rejections → Errors that occur in Promises but aren't handled using .catch() or try...catch in async/await.
 
 - Best Practices for Production 🏆
 
@@ -152,9 +152,9 @@ if (cluster.isMaster) {
 8.  Best Practices for Production 🏆
     a) Use PM2 Instead of Native Cluster
 
-         - PM2 is a process manager for Node.js.
+  - PM2 is a process manager for Node.js.
 
-         - Handles clustering, automatic restarts, zero-downtime deployments.
+  - Handles clustering, automatic restarts, zero-downtime deployments.
 
 ```
 npm install -g pm2
